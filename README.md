@@ -16,7 +16,7 @@ A full-stack expense tracking application, built step by step as a learning proj
 - [x] Empty state message when there are no expenses
 - [x] Add new expenses with a form (title, amount, category, date)
 - [x] Browser tab title shows the number of expenses
-
+- [x] Expenses are loaded from a data file, with loading and error messages
 
 **Planned**
 

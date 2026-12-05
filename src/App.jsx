@@ -3,11 +3,33 @@ import ExpenseItem from "./components/ExpenseItem";
 import ExpenseForm from "./components/ExpenseForm";
 
 function App() {
-  const [expenses, setExpenses] = useState([
-    {id: 1, title: "Rice", amount: 10, category: "Food", date: "2026-10-20"},
-    {id: 2, title: "Milk", amount: 15, category: "Drinks", date: "2026-10-21"},
-    {id: 3, title: "Oil", amount: 20, category: "Cooking Oil", date: "2026-10-22"},
-  ]);
+  const [expenses, setExpenses] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+   async function loadExpenses() {
+    try {
+      const response = await fetch("/expenses.json");
+
+      if (!response.ok) {
+        throw new Error("Could not load expenses");
+      }
+
+      const data = await response.json();
+      setExpenses(data);
+    } catch(err) {
+      // setError(err.message);
+      // console.log(err.message);
+
+      setError("Could not load expenses. Please try again.")
+    }
+    
+    setIsLoading(false);
+   }
+
+   loadExpenses();
+  }, []);
 
   function handleAddExpense({ title, amount, category, date }) {
     const newExpense = {id: Date.now(), title: title, amount: amount, category: category, date: date }
@@ -25,10 +47,13 @@ function App() {
       
       <ExpenseForm onAddExpense={handleAddExpense}/>
 
-      {expenses.length === 0 ? (<p>No expenses yet</p>) 
-        : (expenses.map((expense) => (
-          <ExpenseItem key={expense.id} title={expense.title} amount={expense.amount} category={expense.category} date={expense.date} />
-      )))}
+      {isLoading && <p>Loading...</p>}
+      {error && <p>{error}</p>}
+
+      {!isLoading && !error && expenses.length === 0 && <p>No expenses yet</p>}
+      {!isLoading && !error && expenses.map((expense) => (
+        <ExpenseItem key={expense.id} title={expense.title} amount={expense.amount} category={expense.category} date={expense.date}/>
+      ))}
     </div>
   );
 }
