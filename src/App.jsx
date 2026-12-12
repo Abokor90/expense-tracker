@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import ExpenseItem from "./components/ExpenseItem";
 import ExpenseForm from "./components/ExpenseForm";
+import { Routes, Route } from "react-router-dom";
+import NotFound from "./components/NotFound";
+import ExpenseDetail from "./components/ExpenseDetail";
 
 function App() {
   const [expenses, setExpenses] = useState([]);
@@ -31,7 +34,7 @@ function App() {
    loadExpenses();
   }, []);
 
-  function handleAddExpense({ title, amount, category, date }) {
+  function handleAddExpense({id, title, amount, category, date }) {
     const newExpense = {id: Date.now(), title: title, amount: amount, category: category, date: date }
     setExpenses([...expenses, newExpense]);
   }
@@ -44,16 +47,29 @@ function App() {
     <div>
       <h1>Expense Tracker</h1>
 
+      <Routes>
+        <Route 
+          path="/" 
+          element={
+            <div>
+              <ExpenseForm onAddExpense={handleAddExpense}/>
+
+              {isLoading && <p>Loading...</p>}
+              {error && <p>{error}</p>}
+
+              {!isLoading && !error && expenses.length === 0 && <p>No expenses yet</p>}
+              {!isLoading && !error && expenses.map((expense) => (
+                <ExpenseItem key={expense.id} id={expense.id} title={expense.title} amount={expense.amount} category={expense.category} date={expense.date}/>
+              ))}
+            </div>
+          }
+      />
+      <Route path="/expenses/:id" element={<ExpenseDetail expenses={expenses} isLoading={isLoading}/>} />
       
-      <ExpenseForm onAddExpense={handleAddExpense}/>
-
-      {isLoading && <p>Loading...</p>}
-      {error && <p>{error}</p>}
-
-      {!isLoading && !error && expenses.length === 0 && <p>No expenses yet</p>}
-      {!isLoading && !error && expenses.map((expense) => (
-        <ExpenseItem key={expense.id} title={expense.title} amount={expense.amount} category={expense.category} date={expense.date}/>
-      ))}
+      <Route path="*" element={<NotFound />} />
+      </Routes>
+      
+      
     </div>
   );
 }

@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 // ExpenseItem shows ONE expense. Its data will arrive through props
-function ExpenseItem({ title, amount, category, date }) {
+function ExpenseItem({id, title, amount, category, date }) {
   const [isPaid, setIsPaid] = useState(false);
 
   const [isHovered, setIsHovered ]  = useState(false);
@@ -25,7 +26,7 @@ function ExpenseItem({ title, amount, category, date }) {
       onMouseLeave={handleMouseLeave}
       style={{backgroundColor : isHovered ? 'lightgray' : 'white'}}
     >
-      <h2>Title: {title}</h2>
+      <h2><Link to={"/expenses/" + id}>{title}</Link></h2>
       <p>Amount: ${amount}</p>
       <p>Category: {category}</p>
       <p>Date: {date}</p>
