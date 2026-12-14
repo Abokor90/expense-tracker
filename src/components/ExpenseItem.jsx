@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 // ExpenseItem shows ONE expense. Its data will arrive through props
-function ExpenseItem({id, title, amount, category, date }) {
+function ExpenseItem({onDelete, id, title, amount, category, date }) {
   const [isPaid, setIsPaid] = useState(false);
 
   const [isHovered, setIsHovered ]  = useState(false);
@@ -32,6 +32,7 @@ function ExpenseItem({id, title, amount, category, date }) {
       <p>Date: {date}</p>
       <p>Status: {isPaid ? 'Paid' : 'Unpaid'}</p>
       <button onClick={handleTogglePaid}>{isPaid ? 'Mark as Unpaid' : 'Mark as Paid'}</button>
+      <button onClick={() => onDelete(id)}>Remove</button>
     </div>
   );
 }

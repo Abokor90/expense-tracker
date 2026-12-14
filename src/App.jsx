@@ -34,14 +34,20 @@ function App() {
    loadExpenses();
   }, []);
 
-  function handleAddExpense({id, title, amount, category, date }) {
+  function handleAddExpense({ title, amount, category, date }) {
     const newExpense = {id: Date.now(), title: title, amount: amount, category: category, date: date }
     setExpenses([...expenses, newExpense]);
+  }
+
+  function handleDeleteExpense(id) {
+    setExpenses(expenses.filter((expense) => expense.id !== id));
   }
 
   useEffect(() => {
     document.title = "Expenses: " + expenses.length;
   }, [expenses]);
+
+  const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
 
   return (
     <div>
@@ -59,8 +65,10 @@ function App() {
 
               {!isLoading && !error && expenses.length === 0 && <p>No expenses yet</p>}
               {!isLoading && !error && expenses.map((expense) => (
-                <ExpenseItem key={expense.id} id={expense.id} title={expense.title} amount={expense.amount} category={expense.category} date={expense.date}/>
+                <ExpenseItem key={expense.id} id={expense.id} title={expense.title} amount={expense.amount} category={expense.category} date={expense.date} onDelete={handleDeleteExpense}/>
               ))}
+
+              {!isLoading && !error && <p>Total: ${total}</p>}
             </div>
           }
       />

@@ -19,6 +19,8 @@ A full-stack expense tracking application, built step by step as a learning proj
 - [x] Expenses are loaded from a data file, with loading and error messages
 - [x] A separate page for each expense (/expenses/:id), with a link back
 - [x] "Page not found" message for unknown addresses
+- [x] Total of all expenses, updated automatically
+
 
 **Planned**
 
