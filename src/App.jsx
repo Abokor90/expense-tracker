@@ -9,6 +9,8 @@ function App() {
   const [expenses, setExpenses] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [searchText, setSearchText] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
 
   useEffect(() => {
    async function loadExpenses() {
@@ -47,7 +49,26 @@ function App() {
     document.title = "Expenses: " + expenses.length;
   }, [expenses]);
 
-  const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+
+  function handleSearchChange(event) {
+    setSearchText(event.target.value);
+  }
+
+
+  const filteredExpenses = expenses.filter((expense) => {
+    const matchesSearch = expense.title.toLowerCase().includes(searchText.toLowerCase());
+
+    const matchesCategory = selectedCategory === "" || expense.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  const total = filteredExpenses.reduce((sum, expense) => sum + expense.amount, 0);
+
+
+  function handleCategoryChange(event) {
+    setSelectedCategory(event.target.value);
+  }
 
   return (
     <div>
@@ -63,8 +84,17 @@ function App() {
               {isLoading && <p>Loading...</p>}
               {error && <p>{error}</p>}
 
-              {!isLoading && !error && expenses.length === 0 && <p>No expenses yet</p>}
-              {!isLoading && !error && expenses.map((expense) => (
+              <input value={searchText} onChange={handleSearchChange} type="text" placeholder="Search expenses..." />
+
+              <select value={selectedCategory} onChange={handleCategoryChange}>
+                <option value="">All categories</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Bills">Bills</option>
+              </select>
+
+              {!isLoading && !error && filteredExpenses.length === 0 && <p>No expenses yet</p>}
+              {!isLoading && !error && filteredExpenses.map((expense) => (
                 <ExpenseItem key={expense.id} id={expense.id} title={expense.title} amount={expense.amount} category={expense.category} date={expense.date} onDelete={handleDeleteExpense}/>
               ))}
 
